@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Customer Retention System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Bank<span>AI</span></div>
+
+        <div class="nav-title">
+            Customer Retention System
+        </div>
+    </nav>
+
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <div class="heading">
+            <h1>Customer Churn Prediction</h1>
+
+            <p>
+                AI-powered banking customer retention and risk analysis
+            </p>
+        </div>
+
+
+        <!-- Customer Form -->
+        <div class="form-card">
+
+            <h2>Customer Information</h2>
+
+            <form id="customerForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Credit Score</label>
+                        <input type="number" id="CreditScore"
+                               min="300" max="900"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Geography</label>
+                        <select id="Geography" required>
+                            <option value="">Select Geography</option>
+                            <option value="France">France</option>
+                            <option value="Germany">Germany</option>
+                            <option value="Spain">Spain</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="Gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="Age"
+                               min="18" max="120"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tenure (Years)</label>
+                        <input type="number" id="Tenure"
+                               min="0" max="10"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Account Balance</label>
+                        <input type="number" id="Balance"
+                               min="0" step="any"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Number of Products</label>
+                        <select id="NumOfProducts" required>
+                            <option value="">Select Products</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Has Credit Card?</label>
+                        <select id="HasCrCard" required>
+                            <option value="">Select Option</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Active Member?</label>
+                        <select id="IsActiveMember" required>
+                            <option value="">Select Option</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estimated Salary</label>
+                        <input type="number" id="EstimatedSalary"
+                               min="0" step="any"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="predictBtn">
+                    Predict Customer Churn
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Prediction Result -->
+        <div id="resultSection" class="result-section hidden">
+
+            <h2>Prediction Results</h2>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <h3>Churn Probability</h3>
+                    <p id="churnProbability">0%</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Retention Probability</h3>
+                    <p id="retentionProbability">0%</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Risk Level</h3>
+                    <p id="riskLevel">Low</p>
+                </div>
+
+            </div>
+
+            <div class="prediction-box">
+                <h3>AI Prediction</h3>
+                <p id="predictionText"></p>
+            </div>
+
+            <div class="recommendation-box">
+                <h3>Retention Recommendations</h3>
+                <ul id="recommendations"></ul>
+            </div>
+
+        </div>
+
+        <div id="errorMessage" class="error hidden"></div>
+
+    </div>
+
+
+    <footer>
+        <p>AI-Based Bank Customer Retention System</p>
+        <p>Machine Learning | Flask | Python</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
